@@ -1,0 +1,202 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+
+local UgcWindow = Library:NewWindow("NoobRoblox")
+
+-- 📜 TAB: SCRIPT
+local SCRIPTSection = UgcWindow:NewSection("EMOTE")
+
+-- Emote
+SCRIPTSection:CreateButton("EMOTE", function()
+-- LocalScript: Emote GUI player
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local function waitForChar()
+    return player.Character or player.CharacterAdded:Wait()
+end
+
+local EMOTES = {
+    ["Let's Go"] = "18450770138",
+    ["Silly Dance"] = "18450448457",
+    ["Start Throne"] = "18450698238",
+    ["Idle Throne"] = "18450697195",
+    ["WHAT"] = "18450685221",
+    [":D :"] = "18450597765",
+    ["Free Flow"] = "18450531343",
+    ["Jiggy"] = "18450480375",
+    ["All Yours"] = "18450406917",
+    ["I Love TSB"] = "18450373829",
+    ["Guided"] = "18459646696",
+    ["Stroll"] = "18459518606",
+    ["Jello"] = "18459402335",
+    ["Weaking"] = "18459317750",
+    ["Tornado"] = "18459285150",
+    ["Kitchen"] = "18459220516",
+    ["Start Void"] = "18459178353",
+    ["Idle Void"] = "18459183268",
+    ["Drum Major"] = "18418313278",
+    ["Owl"] = "17292549897",
+    ["Take an L"] = "18614546390",
+    ["RK Coin Trick"] = "18715907469",
+    ["CarRide"] = "18717109979",
+    ["CarRide Victim"] = "18717114746",
+    ["Sturdy"] = "18717119948",
+    ["Boppin"] = "18717124767",
+    ["Chrono"] = "18717128518",
+    ["Moves"] = "18717137258",
+    ["Chill"] = "18717170076",
+}
+
+-- GUI chính
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "EmotePlayerGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 380)
+frame.Position = UDim2.new(0, 10, 0, 50)
+frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+frame.BackgroundTransparency = 0.15
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,30)
+title.BackgroundTransparency = 1
+title.Text = "Emote Player"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+
+local scroll = Instance.new("ScrollingFrame", frame)
+scroll.Size = UDim2.new(1, -12, 1, -50)
+scroll.Position = UDim2.new(0, 6, 0, 40)
+scroll.CanvasSize = UDim2.new(0,0,0,0)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 6
+
+local uiList = Instance.new("UIListLayout", scroll)
+uiList.Padding = UDim.new(0,6)
+uiList.SortOrder = Enum.SortOrder.LayoutOrder
+uiList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    scroll.CanvasSize = UDim2.new(0, 0, 0, uiList.AbsoluteContentSize.Y + 10)
+end)
+
+local currentTrack
+
+local function playEmote(id)
+    local char = waitForChar()
+    local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+    if not humanoid then return end
+    
+    if currentTrack then
+        pcall(function() currentTrack:Stop() end)
+    end
+
+    local anim = Instance.new("Animation")
+    anim.AnimationId = "rbxassetid://"..id
+
+    local ok, track = pcall(function()
+        return humanoid:LoadAnimation(anim)
+    end)
+
+    if ok then
+        currentTrack = track
+        track.Priority = Enum.AnimationPriority.Action
+        track:Play()
+    end
+end
+
+local function makeButton(text, id)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -12, 0, 36)
+    btn.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    btn.BackgroundTransparency = 0.2
+    btn.BorderSizePixel = 0
+    btn.Font = Enum.Font.Gotham
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.TextSize = 14
+    btn.Text = text
+    btn.Parent = scroll
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,6)
+
+    btn.MouseButton1Click:Connect(function()
+        playEmote(id)
+    end)
+end
+
+for name, id in pairs(EMOTES) do
+    makeButton(name, id)
+end
+
+-- Input custom ID
+local customBox = Instance.new("TextBox", frame)
+customBox.Size = UDim2.new(1, -110, 0, 28)
+customBox.Position = UDim2.new(0, 6, 1, -40)
+customBox.PlaceholderText = "Nhập ID rồi Play"
+customBox.BackgroundColor3 = Color3.fromRGB(30,30,30)
+customBox.BackgroundTransparency = 0.2
+customBox.TextColor3 = Color3.fromRGB(255,255,255)
+customBox.Font = Enum.Font.Gotham
+customBox.TextSize = 14
+
+local playBtn = Instance.new("TextButton", frame)
+playBtn.Size = UDim2.new(0, 90, 0, 28)
+playBtn.Position = UDim2.new(1, -100, 1, -40)
+playBtn.Text = "Play"
+playBtn.Font = Enum.Font.GothamBold
+playBtn.TextColor3 = Color3.fromRGB(255,255,255)
+playBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+playBtn.BackgroundTransparency = 0.15
+Instance.new("UICorner", playBtn).CornerRadius = UDim.new(0,6)
+
+playBtn.MouseButton1Click:Connect(function()
+    local id = customBox.Text:match("%d+")
+    if id then playEmote(id) end
+end)
+
+---------------------------------------
+-- 🔘 NÚT BẬT TẮT GUI (Toggle Button)
+---------------------------------------
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Parent = screenGui
+toggleBtn.Size = UDim2.new(0, 50, 0, 50)
+toggleBtn.Position = UDim2.new(0, 10, 0, 10)
+toggleBtn.Text = "🎬"
+toggleBtn.TextScaled = true
+toggleBtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+toggleBtn.BorderSizePixel = 0
+Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(0,10)
+
+local guiVisible = true
+
+toggleBtn.MouseButton1Click:Connect(function()
+    guiVisible = not guiVisible
+    frame.Visible = guiVisible
+end)
+
+---------------------------------------
+
+player.CharacterRemoving:Connect(function()
+    if currentTrack then
+        pcall(function() currentTrack:Stop() end)
+    end
+end)
+ end)
+-- 📜 TAB: SCRIPT
+local SCRIPTSection = UgcWindow:NewSection("Script")
+-- Sans
+SCRIPTSection:CreateButton("Sans", function()
+loadstring(game:HttpGet("https://paste.ee/r/rF9d3"))()
+end)
+-- combo
+SCRIPTSection:CreateButton("combo", function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/CombosRemake/refs/heads/main/Script"))()
+end)
+-- Dash
+SCRIPTSection:CreateButton("Dash", function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/MerebennieOfficial/ExoticJn/main/SidedashAssist"))()
+end)
+
